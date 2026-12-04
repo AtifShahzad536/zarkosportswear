@@ -1,0 +1,6 @@
+.env
+.env.*
+backups/
+docs/
+uploads/
+node_modules/

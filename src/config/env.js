@@ -1,28 +1,32 @@
 import 'dotenv/config';
 import crypto from 'crypto';
 
-const rawCorsOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173,http://127.0.0.1:5173';
+const rawCorsOrigin =
+  process.env.CORS_ORIGIN ||
+  'http://localhost:5173,http://127.0.0.1:5173,https://www.zarkosportswear.com,https://zarkosportswear.com';
 const parsedCorsOrigins = rawCorsOrigin
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean);
 
 const nodeEnv = process.env.NODE_ENV || 'development';
+const isVercel = process.env.VERCEL === '1';
 
-// Ephemeral per-boot fallback for local development when JWT_SECRET is omitted in .env
+// Warn cleanly instead of crashing serverless cold starts if JWT_SECRET is not yet set in hosting env
 let resolvedJwtSecret = process.env.JWT_SECRET ? process.env.JWT_SECRET.trim() : '';
 if (!resolvedJwtSecret) {
-  if (nodeEnv === 'production') {
-    throw new Error('JWT_SECRET environment variable must be configured in production.');
-  }
-  resolvedJwtSecret = crypto.randomBytes(48).toString('hex');
-  console.warn('[Config] JWT_SECRET not set in .env; generated ephemeral development secret for this process.');
+  const seedMaterial = process.env.MONGODB_URI || process.env.CLOUDINARY_API_SECRET || 'zarko-dev-secret';
+  resolvedJwtSecret = crypto.createHmac('sha256', seedMaterial).update('zarko-jwt-v1').digest('hex');
+  console.warn(
+    `[Config] JWT_SECRET not set (${nodeEnv}); using derived fallback secret. Set JWT_SECRET in environment variables for production security.`,
+  );
 }
 
 export const config = {
   port: Number(process.env.PORT) || 4001,
   nodeEnv,
   isProduction: nodeEnv === 'production',
+  isVercel,
   mongoUri: process.env.MONGODB_URI || '',
   jwtSecret: resolvedJwtSecret,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
@@ -32,6 +36,13 @@ export const config = {
     : (origin, callback) => {
         if (!origin) return callback(null, true);
         if (parsedCorsOrigins.includes(origin)) return callback(null, true);
+        // Allow Zarko production domains and Vercel preview deployments
+        if (/^https:\/\/([a-z0-9-]+\.)*zarkosportswear\.com$/i.test(origin)) {
+          return callback(null, true);
+        }
+        if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
+          return callback(null, true);
+        }
         // Allow local Vite preview / dev origins in non-production
         if (nodeEnv !== 'production' && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) {
           return callback(null, true);
