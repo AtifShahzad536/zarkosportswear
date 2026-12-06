@@ -14,7 +14,7 @@ import { submitContactInquiry, submitCustomInquiry } from '../modules/inquiries/
 import { createBlog, deleteBlog, getPublicBlogBySlug, listAdminBlogs, listPublicBlogs, updateBlog } from '../modules/blogs/blogs.controller.js';
 import { listMedia, uploadMedia } from '../modules/media/media.controller.js';
 import { chatWithAi } from '../modules/ai/ai.controller.js';
-import { getPublicBuilderBundle } from '../modules/builder/builder.controller.js';
+import { getLegacyBuilderConfig, getPublicBuilderBundle } from '../modules/builder/builder.controller.js';
 
 const router = Router();
 
@@ -34,6 +34,7 @@ router.get('/home/topSelling', getPublicHomeLegacy);
 router.get('/blogs', listPublicBlogs);
 router.get('/blogs/:slug', getPublicBlogBySlug);
 router.get('/builder', getPublicBuilderBundle);
+router.get('/builder/config', getLegacyBuilderConfig);
 
 router.post('/inquiry/contact', inquiryRateLimiter, uploadInquiryAttachment.single('file'), submitContactInquiry);
 router.post('/inquiry/custom', inquiryRateLimiter, uploadInquiryAttachment.single('file'), submitCustomInquiry);

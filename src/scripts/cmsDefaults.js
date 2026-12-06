@@ -88,7 +88,7 @@ export const DEFAULT_NAVIGATION_MENUS = [
       { id: 'sp-basketball', label: 'BASKETBALL', url: '/custom-basketball-uniforms', target: '_self', isVisible: true, sortOrder: 3 },
       { id: 'sp-baseball', label: 'BASEBALL', url: '/custom-baseball-uniforms', target: '_self', isVisible: true, sortOrder: 4 },
       { id: 'sp-flag', label: 'FLAG FOOTBALL', url: '/custom-flag-football-uniforms', target: '_self', isVisible: true, sortOrder: 5 },
-      { id: 'sp-wrestling', label: 'WRESTLING', url: '/custom-wrestling-uniforms', target: '_self', isVisible: true, sortOrder: 6 },
+      { id: 'sp-wrestling', label: 'WRESTLING', url: '/custom-wrestling-singlets', target: '_self', isVisible: true, sortOrder: 6 },
       { id: 'sp-volleyball', label: 'VOLLEYBALL', url: '/custom-volleyball-uniforms', target: '_self', isVisible: true, sortOrder: 7 },
       { id: 'sp-hockey', label: 'ICE HOCKEY', url: '/custom-ice-hockey-uniforms', target: '_self', isVisible: true, sortOrder: 8 },
       { id: 'sp-lacrosse', label: 'LACROSSE', url: '/custom-lacrosse-uniforms', target: '_self', isVisible: true, sortOrder: 9 },
@@ -118,7 +118,9 @@ export const DEFAULT_NAVIGATION_MENUS = [
       { id: 'fs-soccer', label: 'Soccer Kits', url: '/custom-soccer-uniforms', target: '_self', isVisible: true, sortOrder: 3 },
       { id: 'fs-basketball', label: 'Basketball Jerseys', url: '/custom-basketball-uniforms', target: '_self', isVisible: true, sortOrder: 4 },
       { id: 'fs-baseball', label: 'Baseball Uniforms', url: '/custom-baseball-uniforms', target: '_self', isVisible: true, sortOrder: 5 },
-      { id: 'fs-wrestling', label: 'Wrestling Singlets', url: '/custom-wrestling-uniforms', target: '_self', isVisible: true, sortOrder: 6 },
+      { id: 'fs-wrestling', label: 'Wrestling Singlets', url: '/custom-wrestling-singlets', target: '_self', isVisible: true, sortOrder: 6 },
+      { id: 'fs-field-hockey', label: 'Field Hockey Kits', url: '/custom-field-hockey-uniforms', target: '_self', isVisible: true, sortOrder: 7 },
+      { id: 'fs-tennis', label: 'Tennis Apparel', url: '/custom-tennis-apparel', target: '_self', isVisible: true, sortOrder: 8 },
     ],
   },
   {
@@ -130,7 +132,7 @@ export const DEFAULT_NAVIGATION_MENUS = [
       { id: 'fsu-faq', label: 'Sizing & MOQ FAQ', url: '/faq', target: '_self', isVisible: true, sortOrder: 3 },
       { id: 'fsu-search', label: 'Search Catalog', url: '/search', target: '_self', isVisible: true, sortOrder: 4 },
       { id: 'fsu-privacy', label: 'Privacy Policy', url: '/privacy-policy', target: '_self', isVisible: true, sortOrder: 5 },
-      { id: 'fsu-terms', label: 'Terms & Conditions', url: '/terms-conditions', target: '_self', isVisible: true, sortOrder: 6 },
+      { id: 'fsu-terms', label: 'Terms & Conditions', url: '/terms', target: '_self', isVisible: true, sortOrder: 6 },
     ],
   },
   {

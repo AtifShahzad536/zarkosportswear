@@ -4,7 +4,7 @@ const InquirySchema = new mongoose.Schema(
   {
     type: {
       type: String,
-      enum: ['custom', 'contact', 'club_store_registration', 'quote', 'mockup'],
+      enum: ['custom', '3d_design', 'contact', 'club_store_registration', 'quote', 'mockup'],
       required: true,
       index: true,
     },
@@ -19,7 +19,10 @@ const InquirySchema = new mongoose.Schema(
     message: { type: String, default: '' },
     fileUrl: { type: String, default: '' },
     attachments: { type: [String], default: [] },
+    modelName: { type: String, default: '' },
     modelUrl: { type: String, default: '' },
+    roster: { type: [mongoose.Schema.Types.Mixed], default: [] },
+    metadata: { type: mongoose.Schema.Types.Mixed, default: {} },
     layersMetadata: { type: mongoose.Schema.Types.Mixed, default: {} },
     designConfig: { type: mongoose.Schema.Types.Mixed, default: {} },
     status: {

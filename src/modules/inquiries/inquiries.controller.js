@@ -10,14 +10,47 @@ import { escapeRegex } from '../../utils/slugify.js';
 import { stripHtml } from '../../utils/sanitize.js';
 import { logActivity } from '../audit/audit.service.js';
 
+const THREE_D_BUCKET_MATCH = {
+  $or: [
+    { type: '3d_design' },
+    { modelUrl: { $exists: true, $nin: ['', null] } },
+    { 'designConfig.snapshots.front': { $exists: true, $nin: ['', null] } },
+    { 'roster.0': { $exists: true } },
+  ],
+};
+
+function applyBucketFilter(filter, bucket) {
+  if (bucket === '3d') {
+    filter.$and = [...(filter.$and || []), THREE_D_BUCKET_MATCH];
+  } else if (bucket === 'club') {
+    filter.type = 'club_store_registration';
+  } else if (bucket === 'general') {
+    filter.$and = [
+      ...(filter.$and || []),
+      { type: { $nin: ['3d_design', 'club_store_registration'] } },
+      { modelUrl: { $in: ['', null] } },
+      { 'designConfig.snapshots.front': { $in: ['', null] } },
+    ];
+  }
+}
+
+function parseJsonSafe(raw, fallback) {
+  if (!raw) return fallback;
+  if (typeof raw !== 'string') return raw;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
 /**
  * Handles public contact, club/store registration, quote, and 3D custom builder inquiries.
  */
 async function processInquirySubmission(req, defaultType) {
   const body = req.body || {};
-  const type = ['custom', 'contact', 'club_store_registration', 'quote', 'mockup'].includes(body.type)
-    ? body.type
-    : defaultType;
+  const allowedTypes = ['custom', '3d_design', 'contact', 'club_store_registration', 'quote', 'mockup'];
+  let type = allowedTypes.includes(body.type) ? body.type : defaultType;
 
   const name = stripHtml(body.name || body.contactName || '');
   const email = String(body.email || '').trim().toLowerCase();
@@ -35,24 +68,11 @@ async function processInquirySubmission(req, defaultType) {
     }
   }
 
-  // Handle 3D customizer multi-angle snapshots if present
-  let designConfig = body.designConfig || {};
-  if (typeof designConfig === 'string') {
-    try {
-      designConfig = JSON.parse(designConfig);
-    } catch {
-      designConfig = {};
-    }
-  }
-
-  let layersMetadata = body.layersMetadata || {};
-  if (typeof layersMetadata === 'string') {
-    try {
-      layersMetadata = JSON.parse(layersMetadata);
-    } catch {
-      layersMetadata = {};
-    }
-  }
+  // Handle 3D customizer multi-angle snapshots & structured metadata if present
+  const designConfig = parseJsonSafe(body.designConfig, {}) || {};
+  const layersMetadata = parseJsonSafe(body.layersMetadata, {}) || {};
+  const roster = Array.isArray(parseJsonSafe(body.roster, [])) ? parseJsonSafe(body.roster, []) : [];
+  const metadata = parseJsonSafe(body.metadata, {}) || {};
 
   if (designConfig?.snapshots && typeof designConfig.snapshots === 'object') {
     const uploadedSnaps = {};
@@ -67,23 +87,44 @@ async function processInquirySubmission(req, defaultType) {
     designConfig.snapshots = uploadedSnaps;
   }
 
+  if (fileUrl.startsWith('data:image')) {
+    fileUrl = (await uploadBase64ToCloudinary(fileUrl, { folder: 'zarkowear/snapshots' })) || designConfig?.snapshots?.front || '';
+  }
+
+  // Automatically promote 3D builder payloads to 3d_design if submitted via legacy endpoint
+  const modelUrl = String(body.modelUrl || '');
+  if (type === 'custom' && (modelUrl || designConfig?.snapshots?.front || roster.length > 0)) {
+    type = '3d_design';
+  }
+
+  const parsedQty = Number.parseInt(String(body.quantity ?? '').replace(/[^\d]/g, ''), 10);
   const inquiry = await Inquiry.create({
     type,
     name,
     email,
     phone: stripHtml(body.phone || ''),
-    company: stripHtml(body.company || body.organization || body.clubName || ''),
+    company: stripHtml(body.company || body.organization || body.clubName || metadata?.orgName || ''),
     sport: stripHtml(body.sport || ''),
-    quantity: body.quantity ? Number(body.quantity) || null : null,
-    country: stripHtml(body.country || ''),
+    quantity: Number.isFinite(parsedQty) && parsedQty > 0 ? parsedQty : roster.length || null,
+    country: stripHtml(body.country || metadata?.country || metadata?.location || ''),
     sourcePage: stripHtml(body.sourcePage || req.headers.referer || ''),
     message: stripHtml(body.message || body.details || ''),
     fileUrl,
-    modelUrl: String(body.modelUrl || ''),
+    modelName: stripHtml(body.modelName || ''),
+    modelUrl,
+    roster,
+    metadata,
     layersMetadata,
     designConfig,
     status: 'Pending',
   });
+
+  const notifTarget =
+    type === '3d_design'
+      ? `/admin/3d-queries?id=${inquiry._id}`
+      : type === 'club_store_registration'
+        ? `/admin/club-queries?id=${inquiry._id}`
+        : `/admin/inquiries?id=${inquiry._id}`;
 
   await Promise.all([
     InquiryActivity.create({
@@ -96,8 +137,8 @@ async function processInquirySubmission(req, defaultType) {
       title: `New ${type.replace(/_/g, ' ')} inquiry`,
       message: `${name} (${email}) submitted a request${inquiry.sport ? ` for ${inquiry.sport}` : ''}.`,
       type: 'inquiry',
-      link: `/admin/inquiries/${inquiry._id}`,
-      metadata: { inquiryId: inquiry._id },
+      link: notifTarget,
+      metadata: { inquiryId: inquiry._id, inquiryType: type },
     }),
     sendMail({
       subject: `[ZARKO Lead] ${type.toUpperCase()} — ${name}`,
@@ -123,7 +164,12 @@ export const listAdminInquiries = asyncHandler(async (req, res) => {
   const { page, limit, skip } = parsePagination(req.query, { defaultLimit: 25, maxLimit: 100 });
   const filter = { deletedAt: null };
 
-  if (req.query.type) filter.type = String(req.query.type);
+  if (req.query.bucket) {
+    applyBucketFilter(filter, String(req.query.bucket));
+  } else if (req.query.type) {
+    const types = String(req.query.type).split(',').map((s) => s.trim()).filter(Boolean);
+    filter.type = types.length > 1 ? { $in: types } : types[0];
+  }
   if (req.query.status) filter.status = String(req.query.status);
   if (req.query.priority) filter.priority = String(req.query.priority);
   if (req.query.archived === 'true') filter.isArchived = true;
@@ -131,7 +177,10 @@ export const listAdminInquiries = asyncHandler(async (req, res) => {
 
   if (req.query.q) {
     const rx = new RegExp(escapeRegex(req.query.q), 'i');
-    filter.$or = [{ name: rx }, { email: rx }, { company: rx }, { sport: rx }, { message: rx }];
+    filter.$and = [
+      ...(filter.$and || []),
+      { $or: [{ name: rx }, { email: rx }, { company: rx }, { sport: rx }, { modelName: rx }, { message: rx }] },
+    ];
   }
 
   const [items, total] = await Promise.all([
@@ -226,7 +275,8 @@ export const deleteAdminInquiry = asyncHandler(async (req, res) => {
 
 export const exportInquiriesCsv = asyncHandler(async (req, res) => {
   const filter = { deletedAt: null };
-  if (req.query.type) filter.type = String(req.query.type);
+  if (req.query.bucket) applyBucketFilter(filter, String(req.query.bucket));
+  else if (req.query.type) filter.type = String(req.query.type);
   if (req.query.status) filter.status = String(req.query.status);
 
   const items = await Inquiry.find(filter).sort({ createdAt: -1 }).lean();

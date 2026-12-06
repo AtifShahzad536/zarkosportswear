@@ -13,6 +13,42 @@ export const getPublicBuilderBundle = asyncHandler(async (_req, res) => {
   return ok(res, { models, patterns, logos });
 });
 
+export const getLegacyBuilderConfig = asyncHandler(async (_req, res) => {
+  const [models, patterns, logos] = await Promise.all([
+    BuilderModel.find({ status: true }).sort({ createdAt: -1 }).lean(),
+    BuilderPattern.find({ status: true }).sort({ createdAt: -1 }).lean(),
+    BuilderLogo.find({ status: true }).sort({ createdAt: -1 }).lean(),
+  ]);
+
+  const dynamicDesigns = models.map((m) => ({
+    id: String(m._id),
+    name: m.name || 'Custom Model',
+    category: m.category_id || 'Sportswear',
+    modelUrl: m.model_url || '',
+    thumbnail: m.thumbnail || '',
+    uvView: m.uv_view || '',
+    flatView: m.flat_view || '',
+    mapping: m.mapping || {},
+    layers_metadata: m.layers_metadata || {},
+  }));
+
+  const defaultPatterns = patterns.map((p) => ({
+    id: String(p._id),
+    name: p.name || 'Pattern',
+    imageUrl: p.image_path || '',
+  }));
+
+  const defaultLogos = logos.map((l) => ({
+    id: String(l._id),
+    name: l.name || 'Logo',
+    category: l.category || 'MISC. LOGOS',
+    url: l.image_path || '',
+    imageUrl: l.image_path || '',
+  }));
+
+  return res.json({ dynamicDesigns, defaultPatterns, defaultLogos });
+});
+
 export const listBuilderAssets = asyncHandler(async (_req, res) => {
   const [models, patterns, logos] = await Promise.all([
     BuilderModel.find({}).sort({ createdAt: -1 }).lean(),

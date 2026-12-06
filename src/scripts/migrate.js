@@ -131,7 +131,7 @@ export async function runMigrations({ closeOnFinish = false } = {}) {
     { upsert: true },
   );
 
-  // 7. Seed default navigation menus if absent
+  // 7. Seed default navigation menus if absent, and fix legacy broken slugs cleanly
   for (const menu of DEFAULT_NAVIGATION_MENUS) {
     await NavigationMenu.updateOne(
       { location: menu.location },
@@ -139,6 +139,16 @@ export async function runMigrations({ closeOnFinish = false } = {}) {
       { upsert: true },
     );
   }
+  await NavigationMenu.updateMany(
+    { 'items.url': '/custom-wrestling-uniforms' },
+    { $set: { 'items.$[el].url': '/custom-wrestling-singlets' } },
+    { arrayFilters: [{ 'el.url': '/custom-wrestling-uniforms' }] },
+  );
+  await NavigationMenu.updateMany(
+    { 'items.url': '/terms-conditions' },
+    { $set: { 'items.$[el].url': '/terms' } },
+    { arrayFilters: [{ 'el.url': '/terms-conditions' }] },
+  );
 
   // 8. Seed social links only if empty
   if ((await SocialLink.countDocuments()) === 0) {
