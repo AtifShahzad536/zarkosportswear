@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 const PricingTierSchema = new mongoose.Schema(
   {
     tierLabel: { type: String, required: true },
-    minQty: { type: Number, default: 15 },
+    minQty: { type: Number, default: 1 },
     maxQty: { type: Number, default: null },
     unitPriceUsd: { type: Number, default: null },
     turnaroundDays: { type: String, default: '' },
@@ -31,8 +31,8 @@ const ProductSchema = new mongoose.Schema(
     description: { type: String, default: '' },
     fabricSpec: { type: String, default: '' },
     gsmWeight: { type: String, default: '' },
-    moq: { type: Number, default: 15 },
-    leadTimeDays: { type: String, default: '14–21 days' },
+    moq: { type: Number, default: 1 },
+    leadTimeDays: { type: String, default: '15–25 days bulk (10 days sample)' },
     printingMethods: { type: [String], default: ['Sublimation', 'Tackle Twill', 'Embroidery', 'Screen Print'] },
     sizes: { type: [String], default: ['YXS', 'YS', 'YM', 'YL', 'YXL', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'] },
     pricingTiers: { type: [PricingTierSchema], default: [] },
