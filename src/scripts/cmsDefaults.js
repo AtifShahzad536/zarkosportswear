@@ -127,7 +127,7 @@ export const DEFAULT_NAVIGATION_MENUS = [
     items: [
       { id: 'fsu-contact', label: 'Request Quote / Contact', url: '/contact', target: '_self', isVisible: true, sortOrder: 1 },
       { id: 'fsu-shipping', label: 'Free Express Shipping', url: '/shipping', target: '_self', isVisible: true, sortOrder: 2 },
-      { id: 'fsu-faq', label: 'No Minimum & Terms FAQ', url: '/faq', target: '_self', isVisible: true, sortOrder: 3 },
+      { id: 'fsu-faq', label: 'MOQ 10 sets & Terms FAQ', url: '/faq', target: '_self', isVisible: true, sortOrder: 3 },
       { id: 'fsu-search', label: 'Search Catalog', url: '/search', target: '_self', isVisible: true, sortOrder: 4 },
       { id: 'fsu-privacy', label: 'Privacy Policy', url: '/privacy-policy', target: '_self', isVisible: true, sortOrder: 5 },
       { id: 'fsu-terms', label: 'Terms & Conditions', url: '/terms', target: '_self', isVisible: true, sortOrder: 6 },
@@ -198,16 +198,16 @@ export const DEFAULT_PAGES_AND_SECTIONS = [
     isSystemPage: true,
     seo: {
       metaTitle: 'ZARKO Sportswear | Factory-Direct Custom Team Uniform Manufacturer',
-      metaDescription: 'Sublimated, tackle-twill, and embroidered team uniforms built in Sialkot with no minimum order (1+ pc), 24–48h free mockups & free express duty-paid shipping.',
+      metaDescription: 'Sublimated, tackle-twill, and embroidered team uniforms built in Sialkot with MOQ 10 sets or pieces, 12 hours free mockups & free express duty-paid shipping.',
     },
     sections: [
       {
         sectionKey: 'hero',
         sectionType: 'hero',
-        badge: 'FACTORY DIRECT · SIALKOT · NO MINIMUM',
+        badge: 'FACTORY DIRECT · SIALKOT · MOQ 10 sets',
         title: 'YOUR TEAM. YOUR COLOURS. OUR FACTORY.',
         subtitle: 'All-inclusive custom uniforms for schools, clubs, and sportswear brands with free express duty-paid shipping.',
-        body: 'Order 1+ piece with zero minimum on initial orders or reorders. Free digital mockups within 24–48 hours with unlimited revisions and no design or setup fees.',
+        body: 'Order 10 sets with zero minimum on initial orders or reorders. Free digital mockups within 12 hoursours with unlimited revisions and no design or setup fees.',
         ctaLabel: 'START CUSTOM ORDER',
         ctaUrl: '#pick-your-sport',
         secondaryCtaLabel: 'OPEN 3D BUILDER',
@@ -244,7 +244,7 @@ export const DEFAULT_PAGES_AND_SECTIONS = [
           {
             badge: 'FULL-RANGE SIZING',
             title: "MEN'S, WOMEN'S, YOUTH. XS TO 4XL.",
-            body: "Adult cuts run XS through 4XL alongside Women's athletic silhouettes and Youth YXS through YXL. Free digital mockups arrive within 24–48 hours with unlimited revisions and no setup fees.",
+            body: "Adult cuts run XS through 4XL alongside Women's athletic silhouettes and Youth YXS through YXL. Free digital mockups arrive within 12 hoursours with unlimited revisions and no setup fees.",
             tags: ["Men's Cut", "Women's Cut", 'Youth YXS–YXL'],
           },
         ],
@@ -296,7 +296,7 @@ export const DEFAULT_PAGES_AND_SECTIONS = [
         sectionKey: 'start_order_cta',
         sectionType: 'start_order_cta',
         title: 'START YOUR CUSTOM UNIFORM ORDER. FREE DESIGN. NOTHING MADE UNTIL YOU APPROVE.',
-        subtitle: 'Send your team crest or rough colour sketch. Receive a free mockup within 24–48 hours with unlimited revisions and no design or setup fees.',
+        subtitle: 'Send your team crest or rough colour sketch. Receive a free mockup within 12 hoursours with unlimited revisions and no design or setup fees.',
         ctaLabel: 'REQUEST FREE MOCKUP',
         ctaUrl: '/contact',
         secondaryCtaLabel: 'OPEN 3D BUILDER',
@@ -331,8 +331,8 @@ export const DEFAULT_PAGES_AND_SECTIONS = [
         sectionType: 'stats_bar',
         title: 'PRODUCTION BENCHMARKS',
         items: [
-          { label: 'Minimum Order', value: 'No Minimum (1+ Pc)' },
-          { label: 'Digital Mockup', value: '24–48 Hours Free' },
+          { label: 'Minimum Order', value: 'MOQ 10 sets (10 sets)' },
+          { label: 'Digital Mockup', value: '12 hoursours Free' },
           { label: 'Sample / Bulk', value: '10d / 15–25 Days' },
           { label: 'Express Shipping', value: 'Free (4–7d • Duty Paid)' },
         ],
@@ -348,7 +348,7 @@ export const DEFAULT_PAGES_AND_SECTIONS = [
     isSystemPage: true,
     seo: {
       metaTitle: 'Free Express Shipping Worldwide (Duty Paid) | ZARKO Sportswear',
-      metaDescription: 'Free express shipping on every ZARKO order with no minimum order, duty paid (no surprise bill on delivery), and 4–7 day transit across 50+ countries.',
+      metaDescription: 'Free express shipping on every ZARKO order with MOQ 10 sets or pieces, duty paid (no surprise bill on delivery), and 4–7 day transit across 50+ countries.',
     },
     sections: [
       {
@@ -356,7 +356,7 @@ export const DEFAULT_PAGES_AND_SECTIONS = [
         sectionType: 'hero',
         badge: 'FREE EXPRESS • DUTY PAID',
         title: 'FREE EXPRESS SHIPPING WORLDWIDE WITH DUTY PAID',
-        subtitle: 'Free express shipping on every order (no minimum, 4–7 days via DHL, FedEx or UPS across 50+ countries) with import duty included.',
+        subtitle: 'Free express shipping on every order (MOQ 10 sets, 4–7 days via DHL, FedEx or UPS across 50+ countries) with import duty included.',
         ctaLabel: 'REQUEST LANDED QUOTE',
         ctaUrl: '/contact',
         sortOrder: 1,
@@ -371,7 +371,7 @@ export const DEFAULT_PAGES_AND_SECTIONS = [
     isSystemPage: true,
     seo: {
       metaTitle: 'Frequently Asked Questions | No Min, Pricing & Delivery | ZARKO',
-      metaDescription: 'Answers on no minimum orders (1+ pc), 6-tier all-inclusive USD pricing, 24–48h free mockups, 10d samples, 15–25d bulk & free 4–7d express delivery.',
+      metaDescription: 'Answers on MOQ 10 sets or piecess (10 sets), 6-tier all-inclusive USD pricing, 12 hours free mockups, 10d samples, 15–25d bulk & free 4–7d express delivery.',
     },
     sections: [
       {
@@ -387,8 +387,8 @@ export const DEFAULT_PAGES_AND_SECTIONS = [
         sectionType: 'faq_accordion',
         title: 'COMMON QUESTIONS',
         items: [
-          { question: 'What is the minimum order quantity (MOQ)?', answer: 'There is no minimum order quantity—order one piece if that is all you need, and reorders also carry zero minimum. Volume discounts run across 6 tiers from 1–20 up to 501–1000 pieces.' },
-          { question: 'How fast do we receive digital mockups?', answer: 'Our Sialkot art desk delivers free digital mockups within 24–48 hours with unlimited revisions until approved and no design or setup fees.' },
+          { question: 'What is the minimum order quantity (MOQ)?', answer: 'There is MOQ 10 sets or pieces quantity—order one piece if that is all you need, and reorders also carry zero minimum. Volume discounts run across 6 tiers from 1–20 up to 501–1000 pieces.' },
+          { question: 'How fast do we receive digital mockups?', answer: 'Our Sialkot art desk delivers free digital mockups within 12 hoursours with unlimited revisions until approved and no design or setup fees.' },
           { question: 'Is express shipping, private labelling, and import duty included?', answer: 'Yes. All prices are all-inclusive covering fabric, cut & sew, names, numbers, logos, private labelling, packaging, free express shipping (4–7 days via DHL, FedEx or UPS across 50+ countries), and import duty.' },
           { question: 'How do samples, bulk lead times, and payment work?', answer: 'Order 1 sample at the 1–20 piece price (10-day production, credited in full against your bulk order). Bulk production runs 15–25 days after mockup approval. Payment is 50% deposit and 50% before dispatch (orders under $500 paid in full upfront); quotes valid 30 days.' },
           { question: 'What fabric GSM weights do you manufacture?', answer: 'Soccer and basketball kits run 150–180 GSM pin-dot/interlock polyester, football and ice hockey shells use 220–260 GSM pro-knit & dazzle cowls, and wrestling/compression singlets run 260–280 GSM poly-spandex.' },
@@ -440,7 +440,7 @@ export const DEFAULT_PAGES_AND_SECTIONS = [
     isSystemPage: true,
     seo: {
       metaTitle: 'Contact Factory & Get Free Mockup | ZARKO Sportswear',
-      metaDescription: 'Submit roster counts, logos, and team colors for a free 24–48h uniform mockup and all-inclusive USD quote with zero minimum order.',
+      metaDescription: 'Submit roster counts, logos, and team colors for a free 12 hours uniform mockup and all-inclusive USD quote with zero minimum order.',
     },
     sections: [],
   },
@@ -503,7 +503,7 @@ export const DEFAULT_PAGES_AND_SECTIONS = [
         sectionKey: 'legal_body',
         sectionType: 'rich_text',
         title: 'TERMS & CONDITIONS',
-        body: '<p>There is no minimum order quantity—order one piece if that is all you need, and reorders also carry zero minimum. Free digital mockups arrive within 24–48 hours with unlimited revisions and no design or setup fees. One sample (at the 1–20 price, 10 days production) is credited in full against the bulk order (15–25 days after mockup approval). Payment is 50% deposit and 50% before dispatch (orders under $500 paid in full upfront); quotes remain valid for 30 days. Manufacturing defects deviating from approved spec sheets are remade at zero cost to the buyer.</p>',
+        body: '<p>There is MOQ 10 sets or pieces quantity—order one piece if that is all you need, and reorders also carry zero minimum. Free digital mockups arrive within 12 hoursours with unlimited revisions and no design or setup fees. One sample (at the 1–20 price, 10 days production) is credited in full against the bulk order (15–25 days after mockup approval). Payment is 50% deposit and 50% before dispatch (orders under $500 paid in full upfront); quotes remain valid for 30 days. Manufacturing defects deviating from approved spec sheets are remade at zero cost to the buyer.</p>',
         sortOrder: 1,
       },
     ],

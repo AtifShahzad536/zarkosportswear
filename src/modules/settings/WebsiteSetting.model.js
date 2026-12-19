@@ -21,7 +21,7 @@ const WebsiteSettingSchema = new mongoose.Schema(
     },
     announcementBar: {
       enabled: { type: Boolean, default: true },
-      leftText: { type: String, default: 'MADE IN SIALKOT. NO MINIMUM ORDER (1+ PC) & FREE EXPRESS SHIPPING (DUTY PAID).' },
+      leftText: { type: String, default: 'MADE IN SIALKOT. MOQ 10 sets or pieces & FREE EXPRESS SHIPPING (DUTY PAID).' },
       rightPhoneLabel: { type: String, default: 'WHATSAPP +92 303 9200750' },
       rightPhoneHref: { type: String, default: 'https://wa.me/923039200750' },
       rightSpecLabel: { type: String, default: 'FACTORY SPEC' },
@@ -36,10 +36,10 @@ const WebsiteSettingSchema = new mongoose.Schema(
       workingHours: { type: String, default: 'Mon–Sat · 9:00 AM – 9:00 PM PKT (US EST/CST Support)' },
     },
     manufacturingInfo: {
-      moqDefault: { type: String, default: 'No Minimum (Order 1+ Piece; Reorders 0 Min)' },
+      moqDefault: { type: String, default: 'MOQ 10 sets (Order 10 sets; Reorders 0 Min)' },
       sampleLeadTime: { type: String, default: '10 Days (Credited in Full Against Bulk)' },
       productionLeadTime: { type: String, default: '15–25 Days After Mockup Approval' },
-      mockupTurnaround: { type: String, default: '24–48 Hours (Free, Unlimited Revisions)' },
+      mockupTurnaround: { type: String, default: '12 hoursours (Free, Unlimited Revisions)' },
       shippingTerms: { type: String, default: 'Free Express Shipping (4–7 Days via DHL/FedEx/UPS • 50+ Countries • Duty Paid)' },
       incotermsNote: { type: String, default: 'All-inclusive USD pricing: fabric, cut & sew, names, numbers, logos, private labelling, packaging, freight & import duty.' },
     },
